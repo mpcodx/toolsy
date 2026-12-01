@@ -4,6 +4,7 @@ import { downloadBlob } from "@/lib/download";
 import {
   captureVideoFrames,
   captureVideoThumbnail,
+  compressVideo,
   isSupportedVideoFile,
   loadVideoMetadata,
   recordVideoClip,
@@ -631,6 +632,162 @@ export function VideoClipper() {
           downloader support is not included.
         </p>
       </div>
+    </div>
+  );
+}
+
+export function VideoCompressor() {
+  const [file, setFile] = useState<File | null>(null);
+  const [duration, setDuration] = useState<number | null>(null);
+  const [metadataLoading, setMetadataLoading] = useState(false);
+  const [preset, setPreset] = useState<"balanced" | "compact" | "high">("balanced");
+  const [loading, setLoading] = useState(false);
+  const [resultInfo, setResultInfo] = useState<{
+    originalSize: number;
+    compressedSize: number;
+  } | null>(null);
+
+  const presetConfig = {
+    high: { label: "High Quality (100% scale, 1.5 Mbps)", scale: 1, bitrate: 1_500_000 },
+    balanced: { label: "Balanced (75% scale, 900 Kbps)", scale: 0.75, bitrate: 900_000 },
+    compact: { label: "Small File (50% scale, 500 Kbps)", scale: 0.5, bitrate: 500_000 },
+  }[preset];
+
+  useEffect(() => {
+    if (!file) {
+      setDuration(null);
+      setResultInfo(null);
+      return;
+    }
+
+    let cancelled = false;
+    setMetadataLoading(true);
+    setResultInfo(null);
+
+    void loadVideoMetadata(file)
+      .then((metadata) => {
+        if (!cancelled) {
+          setDuration(metadata.duration);
+        }
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          alert(error instanceof Error ? error.message : "Could not read the video.");
+          setFile(null);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setMetadataLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [file]);
+
+  const handleCompress = async () => {
+    if (!file) return;
+
+    setLoading(true);
+    try {
+      const { blob, extension } = await compressVideo(file, {
+        scale: presetConfig.scale,
+        videoBitsPerSecond: presetConfig.bitrate,
+      });
+
+      setResultInfo({
+        originalSize: file.size,
+        compressedSize: blob.size,
+      });
+      downloadBlob(blob, `${getBaseName(file.name)}-compressed.${extension}`);
+      alert("Video compressed successfully. Download started.");
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Video compression failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <VideoUploadCard
+        file={file}
+        onFile={(selectedFile) => {
+          if (!selectedFile) return;
+          if (!isSupportedVideoFile(selectedFile)) {
+            alert("Please select a supported video file.");
+            return;
+          }
+          setFile(selectedFile);
+        }}
+        onClear={() => {
+          setFile(null);
+          setDuration(null);
+          setResultInfo(null);
+        }}
+        title="Click to upload or drag and drop"
+        hint="Compress MP4, WebM, MOV, or MKV videos locally inside your browser"
+      />
+
+      <VideoMetaCard duration={duration} loading={metadataLoading} />
+
+      <div>
+        <label className="block text-sm font-medium text-foreground mb-3">
+          Compression preset
+        </label>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {(["high", "balanced", "compact"] as const).map((option) => (
+            <button
+              key={option}
+              type="button"
+              onClick={() => setPreset(option)}
+              className={`p-3 rounded-xl border-2 text-left text-sm font-medium transition-all ${
+                preset === option
+                  ? "border-accent bg-accent/10 text-accent"
+                  : "border-border text-muted-foreground hover:border-accent/50"
+              }`}
+            >
+              <span className="block capitalize font-semibold">{option}</span>
+              <span className="block text-xs opacity-80 mt-1">
+                {option === "high"
+                  ? "100% resolution · 1.5 Mbps"
+                  : option === "balanced"
+                    ? "75% resolution · 900 Kbps"
+                    : "50% resolution · 500 Kbps"}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {resultInfo && (
+        <div className="rounded-2xl border border-border bg-card/70 p-4 text-sm text-muted-foreground">
+          Original: {(resultInfo.originalSize / (1024 * 1024)).toFixed(2)} MB → Compressed:{" "}
+          <span className="font-semibold text-foreground">
+            {(resultInfo.compressedSize / (1024 * 1024)).toFixed(2)} MB
+          </span>
+        </div>
+      )}
+
+      <Button
+        onClick={handleCompress}
+        disabled={!file || loading}
+        className="w-full bg-accent hover:bg-accent/90 text-accent-foreground py-3 text-base font-medium"
+      >
+        {loading ? (
+          <>
+            <div className="w-4 h-4 border-2 border-accent-foreground border-t-transparent rounded-full animate-spin mr-2" />
+            Compressing in browser...
+          </>
+        ) : (
+          <>
+            <Download className="w-4 h-4 mr-2" />
+            Compress & Download
+          </>
+        )}
+      </Button>
     </div>
   );
 }

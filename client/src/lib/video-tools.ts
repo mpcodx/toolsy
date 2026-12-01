@@ -34,6 +34,11 @@ export type VideoClipOptions = {
   endTime: number;
 };
 
+export type VideoCompressOptions = {
+  scale?: number;
+  videoBitsPerSecond?: number;
+};
+
 export const SUPPORTED_VIDEO_MIME_TYPES = new Set([
   "video/mp4",
   "video/webm",
@@ -390,6 +395,114 @@ export async function recordVideoClip(file: File, options: VideoClipOptions) {
       };
     } finally {
       video.removeEventListener("timeupdate", stopOnBoundary);
+      if (recorder.state !== "inactive") {
+        try {
+          recorder.stop();
+        } catch {
+          // Ignore stop errors during cleanup.
+        }
+      }
+    }
+  } finally {
+    cleanup();
+  }
+}
+
+export async function compressVideo(
+  file: File,
+  options: VideoCompressOptions = {}
+) {
+  const { video, cleanup } = createHiddenVideoElement(file);
+
+  try {
+    await waitForEvent(video, "loadedmetadata");
+
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    const scale = clamp(options.scale ?? 0.75, 0.25, 1);
+    const targetWidth = Math.max(2, Math.round((video.videoWidth * scale) / 2) * 2);
+    const targetHeight = Math.max(2, Math.round((video.videoHeight * scale) / 2) * 2);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+
+    const context = canvas.getContext("2d");
+    if (!context) {
+      throw new Error("Unable to create a canvas for video compression.");
+    }
+
+    const canvasStream = (
+      canvas as HTMLCanvasElement & { captureStream?: (fps?: number) => MediaStream }
+    ).captureStream?.(30);
+
+    if (!canvasStream) {
+      throw new Error("This browser does not support canvas stream recording.");
+    }
+
+    const profile = pickRecorderProfile();
+    const recorder = new MediaRecorder(canvasStream, {
+      mimeType: profile.mimeType,
+      videoBitsPerSecond: options.videoBitsPerSecond ?? 900_000,
+    });
+
+    const chunks: BlobPart[] = [];
+    const recordingComplete = new Promise<Blob>((resolve, reject) => {
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          chunks.push(event.data);
+        }
+      };
+
+      recorder.onstop = () => {
+        resolve(
+          new Blob(chunks, {
+            type: recorder.mimeType || profile.mimeType,
+          })
+        );
+      };
+
+      recorder.onerror = () => {
+        reject(new Error("Video compression failed while encoding."));
+      };
+    });
+
+    let rafId = 0;
+    const drawFrame = () => {
+      if (!video.paused && !video.ended) {
+        context.drawImage(video, 0, 0, targetWidth, targetHeight);
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    };
+
+    const onEnded = () => {
+      context.drawImage(video, 0, 0, targetWidth, targetHeight);
+      if (recorder.state !== "inactive") {
+        recorder.stop();
+      }
+    };
+
+    video.addEventListener("ended", onEnded, { once: true });
+
+    try {
+      await waitForSeek(video, 0);
+      recorder.start(1000);
+      const playback = video.play();
+      if (playback) {
+        await playback;
+      }
+      drawFrame();
+
+      const blob = await recordingComplete;
+      return {
+        blob,
+        extension: profile.extension,
+        duration,
+        width: targetWidth,
+        height: targetHeight,
+      };
+    } finally {
+      window.cancelAnimationFrame(rafId);
+      video.removeEventListener("ended", onEnded);
       if (recorder.state !== "inactive") {
         try {
           recorder.stop();

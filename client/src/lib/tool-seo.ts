@@ -22,6 +22,7 @@ export interface ToolSeoContent {
   supportedOutput: string;
   trustBadges: string[];
   sections: ToolSeoSection[];
+  tips: string[];
 }
 
 export interface ToolSeoBundle {
@@ -1056,7 +1057,7 @@ function buildIntro(tool: Tool, profile: ToolProfile) {
     return "Paste a direct public MP4 file URL and download it with a clean browser link. The page is limited to direct file URLs, not platform pages.";
   }
 
-  return `Use ${tool.name} to ${profile.focus}. This free ${tool.category.toLowerCase()} page keeps the workflow clear, searchable, and easy to use.`;
+  return `Use ${tool.name} to ${profile.focus}. Built for fast, distraction-free ${tool.category.toLowerCase()} workflows in your browser without forced account creation or watermarks.`;
 }
 
 function buildHighlights(tool: Tool, profile: ToolProfile) {
@@ -1093,9 +1094,9 @@ function buildHighlights(tool: Tool, profile: ToolProfile) {
   }
 
   return [
-    `Built for ${tool.category.toLowerCase()} workflows with a focused interface.`,
-    `Input: ${profile.supportedInput}. Output: ${profile.supportedOutput}.`,
-    "Helpful for quick conversion tasks, clearer search intent, and easier sharing.",
+    `Dedicated ${tool.category.toLowerCase()} utility designed around ${profile.focus}.`,
+    `Supports ${profile.supportedInput} and outputs ${profile.supportedOutput}.`,
+    "Works directly in modern desktop and mobile browsers without signups or watermarks.",
   ];
 }
 
@@ -1430,36 +1431,22 @@ function buildSections(tool: Tool, profile: ToolProfile): ToolSeoSection[] {
       {
         heading: "A simpler way to cut a video online",
         paragraphs: [
-          "Most people do not need a full editing suite when they are only trying to trim a few seconds from a recording. They need a video cutter online that opens quickly, feels obvious, and gets the job done without distractions. Toolsy focuses on that exact intent: upload a file, choose the start and end points, and export the clip you actually want.",
-          "That single-purpose workflow is why the page performs well for search intent and for real visitors. A free online video trimmer should answer the user's question immediately, and this one does it with a clear interface, strong keyword relevance, and a no-watermark result that is ready to share.",
+          "Most people do not need a full timeline editing suite when they only want to trim a few seconds from a recording. A single-purpose browser trimmer opens immediately, lets you pick exact start and end timestamps, and exports a clean clip without installing desktop software.",
+          "Toolsy focuses on fast turnaround: load a local video file, verify the duration and cut window, and export a watermark-free WebM clip ready for social feeds, product demos, or team feedback.",
         ],
       },
       {
-        heading: "Secure browser-based trimming",
+        heading: "Privacy-first browser processing",
         paragraphs: [
-          "The clipper works in the browser, which keeps the trim process more private than a typical upload-heavy tool. Your file stays on your device while you set the cut range, and the browser handles the export locally. That privacy-first flow is a good fit for drafts, internal demos, lessons, and quick social edits.",
-          "It also helps the experience feel fast. There is no signup wall, no account setup, and no extra steps that slow down a tiny job. When someone searches for a secure video trimmer, the value they want is speed plus confidence, and that is exactly what this tool aims to provide.",
+          "Video trimming runs directly inside your browser rather than uploading raw footage to a remote queue. Your file stays on your device while you set the cut range and record the output locally.",
+          "Keeping media local reduces latency and avoids transferring sensitive screen recordings, internal demos, or client drafts over third-party servers.",
         ],
       },
       {
-        heading: "Formats, output, and export quality",
+        heading: "Supported formats and export quality",
         paragraphs: [
-          "Toolsy accepts common video formats such as MP4, MOV, WebM, M4V, MKV, and AVI, so most uploaded recordings work without a conversion step first. That matters for CTR and conversion because it reduces friction before the user ever hits the trim action.",
-          "The output is a clean WebM clip. It is lightweight, easy to download, and free of watermark branding, which makes it suitable for social sharing, internal reviews, and quick handoffs. If you need a different format later, the clipped file can move into the rest of the Toolsy workflow.",
-        ],
-      },
-      {
-        heading: "Best uses for a video clip cutter",
-        paragraphs: [
-          "A clip cutter is most useful when the goal is a short, polished extract rather than a full edit. That includes YouTube Shorts, Reels, TikTok snippets, product walkthroughs, customer support clips, demo highlights, classroom moments, and short proof-of-concept edits. In each case, the user wants to trim video online quickly and move on.",
-          "That single-purpose design makes the page easy to recommend. Creators can share the link with teammates, students can reuse it for assignments, and marketers can use it to turn one long recording into a small, shareable asset. The result is a utility that behaves like a productivity shortcut and a traffic magnet at the same time.",
-        ],
-      },
-      {
-        heading: "Why this page can earn clicks and shares",
-        paragraphs: [
-          "Searchers respond to clear promises. Free, secure, fast, no watermark, and no signup are the exact phrases people scan for when they are deciding which tool to open. Putting those benefits near the top of the page improves perceived relevance, which can lift click-through rate from the search results.",
-          "The same clarity helps the page get shared. When someone finishes a quick trim and sees a clean export, they are more likely to forward the tool to a coworker or friend. That behavior is valuable for organic growth because a helpful, low-friction tool page can rank and spread at the same time.",
+          "Toolsy accepts common video formats including MP4, MOV, WebM, M4V, MKV, and AVI, so most phone, camera, and screen recordings load without extra pre-conversion.",
+          "The exported WebM clip is lightweight, browser-compatible, and completely free of watermarks—ideal for YouTube Shorts, Reels, documentation clips, and quick reviews.",
         ],
       },
     ];
@@ -1468,31 +1455,282 @@ function buildSections(tool: Tool, profile: ToolProfile): ToolSeoSection[] {
   if (isPdfMerger(tool)) {
     return [
       {
-        heading: "Why people search for merge PDF free",
+        heading: "Combining multiple PDFs cleanly",
         paragraphs: [
-          "When someone needs to combine documents quickly, they usually do not want a full document suite. They want a direct answer to one task: merge PDF files into one clean output. That is why search terms like merge PDF, merge PDF free, and PDF combiner tend to convert well. The visitor already knows the outcome they need, and a focused tool page can solve it in a few steps.",
-          "Toolsy is built around that kind of high-intent workflow. Instead of hiding the action behind signup or multi-step navigation, the page makes the job obvious. That clarity matters for both search engines and users because the title, body copy, and interface all line up with the same intent.",
+          "Whether you are assembling client proposals, monthly invoices, onboarding packets, or scanned receipts, merging separate PDFs into a single ordered file makes documents much easier to send and archive.",
+          "Toolsy's PDF Merger lets you upload multiple PDFs, reorder them before processing, and download one unified document without installing heavy desktop software or creating an account.",
         ],
       },
       {
-        heading: "A cleaner PDF merger workflow",
+        heading: "Organizing document order before export",
         paragraphs: [
-          "A practical PDF merger should help you upload files, keep them in the right order, and export one document without confusion. That is especially helpful for people combining invoices, proposals, reports, onboarding packets, or exported scans. In each case, the goal is not editing every page. It is simply producing one organized file that is easier to send and store.",
-          "That focused experience also helps the page stand out in search. When Google sees a route that clearly targets PDF merging with relevant headings, metadata, and supporting copy, it has a better reason to treat the page as a specific result instead of a duplicate utility page.",
+          "Before clicking merge, verify the top-to-bottom sequence in the file list so cover sheets, summaries, and appendices appear in the exact order your recipient expects.",
+          "If your merged document also contains extra cover pages or blank sheets, you can follow up with the PDF Page Remover or PDF Compressor to keep the final file concise and easy to email.",
         ],
       },
     ];
   }
 
-  return [
-    {
-      heading: `${tool.name} for fast everyday workflows`,
-      paragraphs: [
-        `Use ${tool.name} to ${profile.focus}. This keeps the page focused on one clear job instead of trying to be a general-purpose suite. Visitors can see the input, output, and expected result immediately, which makes the page easier to trust and easier to use.`,
-        `The structure is intentionally simple: a short intro, a few helpful highlights, clear steps, and search phrases that match the way people actually look for ${tool.name.toLowerCase()} on Google.`,
-      ],
-    },
-  ];
+  const categoryGuides: Record<string, ToolSeoSection[]> = {
+    PDF: [
+      {
+        heading: `How ${tool.name} streamlines document work`,
+        paragraphs: [
+          `${tool.name} is designed to ${profile.focus} without requiring heavyweight desktop suites or account registration. By focusing on one document task at a time, you can process ${profile.supportedInput.toLowerCase()} and download ${profile.supportedOutput.toLowerCase()} in seconds.`,
+          "Keep original source files backed up locally before running batch edits, compressions, or page deletions so you can always adjust settings or export another version if needed.",
+        ],
+      },
+      {
+        heading: "Choosing the right PDF workflow",
+        paragraphs: [
+          "Different document tasks call for different trade-offs between file size, visual fidelity, and editability. For example, compression reduces embedded image weight for faster email attachments, while splitting or page removal trims multi-page exports down to only the sections your audience needs.",
+          "After exporting, open the resulting document in a browser tab or PDF viewer to double-check page order, legibility, and margins before sharing externally.",
+        ],
+      },
+    ],
+    Document: [
+      {
+        heading: `Reliable ${tool.name} conversions`,
+        paragraphs: [
+          `Converting between editable office formats and fixed-layout PDFs is essential when sharing contracts, spreadsheets, and slide decks across different operating systems. ${tool.name} helps you ${profile.focus} with consistent formatting.`,
+          "Fixed PDF output prevents unexpected font substitutions or shifted tables on mobile devices, while PDF-to-Word extraction lets teams revise text without retyping from scratch.",
+        ],
+      },
+      {
+        heading: "Preparing files for best layout accuracy",
+        paragraphs: [
+          "Use standard fonts, clear page margins, and properly sized tables in your source document before converting. Checking print-preview boundaries in spreadsheets or presentations ensures wide columns do not wrap awkwardly across pages.",
+        ],
+      },
+    ],
+    Image: [
+      {
+        heading: `Optimizing visuals with ${tool.name}`,
+        paragraphs: [
+          `Image size, dimensions, and metadata directly affect website Core Web Vitals, upload speed, and user privacy. ${tool.name} lets you ${profile.focus} directly in your browser without sending your photos to third-party storage.`,
+          "Switching heavy PNG screenshots to modern WebP or tuned JPEG files routinely cuts payload size by 50% to 80% while keeping sharp edges and natural colors intact.",
+        ],
+      },
+      {
+        heading: "Balancing quality, dimensions, and privacy",
+        paragraphs: [
+          "Before publishing photos to blogs, storefronts, or social feeds, resize images to the actual display width your layout needs and strip sensitive EXIF metadata such as GPS coordinates and camera serial details.",
+        ],
+      },
+    ],
+    Video: [
+      {
+        heading: `Browser-based media processing with ${tool.name}`,
+        paragraphs: [
+          `Working with short video clips, audio tracks, and thumbnails does not always require launching a full non-linear video editor. ${tool.name} runs directly in your browser to ${profile.focus} without watermarks or account walls.`,
+          "Because local media tools process files on your device using HTML5 video and Canvas/MediaRecorder APIs, your raw recordings do not wait in remote upload queues.",
+        ],
+      },
+      {
+        heading: "Tips for smooth browser video exports",
+        paragraphs: [
+          "For best performance, work with local MP4, MOV, or WebM clips under a few minutes in length and keep the browser tab active while recording or extracting frames so browser throttling does not pause playback.",
+        ],
+      },
+    ],
+    Audio: [
+      {
+        heading: `Practical voice and audio workflows with ${tool.name}`,
+        paragraphs: [
+          `Browser speech synthesis makes it easy to preview scripts, test accessibility narration, and listen to written drafts without recording equipment. ${tool.name} uses your browser's native speech engine to ${profile.focus} right away.`,
+          "Adjusting speech rate and pitch helps match the pacing of explainer videos, study notes, or UI voiceover prototypes.",
+        ],
+      },
+    ],
+    Archive: [
+      {
+        heading: `Managing compressed archives with ${tool.name}`,
+        paragraphs: [
+          `ZIP archives bundle folders, assets, and documents into a single portable package with smaller transfer sizes. ${tool.name} helps you ${profile.focus} cleanly so teams can inspect or share multi-file deliveries quickly.`,
+          "Preserving relative directory structure inside ZIP files ensures code bundles, design kits, and documentation exports unpack cleanly on macOS, Windows, and Linux.",
+        ],
+      },
+    ],
+    Text: [
+      {
+        heading: `Clean, consistent writing with ${tool.name}`,
+        paragraphs: [
+          `Writers, editors, and developers often need to clean copied text, check exact word and character counts, or normalize casing before publishing. ${tool.name} runs locally in real time to ${profile.focus}.`,
+          "Checking readability, character budgets, and formatting consistency before pasting into a CMS or social scheduler prevents truncated headlines and messy line breaks.",
+        ],
+      },
+    ],
+    Utility: [
+      {
+        heading: `Everyday developer & productivity tasks with ${tool.name}`,
+        paragraphs: [
+          `Small formatting, encoding, hashing, and unit conversions come up constantly during engineering, design, and operations work. ${tool.name} runs offline-friendly inside your browser to ${profile.focus} without external dependencies.`,
+          "Because inputs stay in browser memory, you can safely format JSON payloads, inspect Base64 strings, generate SHA hashes, or convert color values during local debugging.",
+        ],
+      },
+      {
+        heading: "Verification and output accuracy",
+        paragraphs: [
+          "Always test generated QR codes, barcodes, or encoded strings with a target scanner or parser before printing packaging or deploying configuration files to production.",
+        ],
+      },
+    ],
+    AI: [
+      {
+        heading: `Accelerating first drafts with ${tool.name}`,
+        paragraphs: [
+          `Blank-page friction slows down marketing, publishing, and product launches. ${tool.name} helps you ${profile.focus} by turning a concise topic, audience, and tone into structured starting options you can compare side by side.`,
+          "Treat generated copy as an editorial shortlist: verify factual claims, match your brand voice, and refine wording before publishing to live pages.",
+        ],
+      },
+    ],
+    SEO: [
+      {
+        heading: `Technical & on-page precision with ${tool.name}`,
+        paragraphs: [
+          `Clean metadata, valid JSON-LD structured data, readable URL slugs, and accurate UTM parameters help both users and crawlers understand your pages without guesswork. ${tool.name} is built to ${profile.focus} cleanly.`,
+          "Validating syntax and character lengths before deployment avoids truncated search snippets, broken rich results, and fragmented analytics attribution.",
+        ],
+      },
+      {
+        heading: "Maintaining clean site hygiene",
+        paragraphs: [
+          "Pair structured metadata with genuine, helpful page content and clear navigation. After generating robots.txt rules, schema markup, or Open Graph tags, test your live URLs with official validator tools.",
+        ],
+      },
+    ],
+    Developer: [
+      {
+        heading: `Faster engineering workflows with ${tool.name}`,
+        paragraphs: [
+          `Clear commit histories, understandable regular expressions, and reproducible HTTP requests save hours during code review and API debugging. ${tool.name} helps you ${profile.focus} in seconds.`,
+          "Standardizing conventions across a team—like Conventional Commits or documented cURL snippets—makes pull requests, changelogs, and bug reports much easier to follow.",
+        ],
+      },
+    ],
+    "Social Media": [
+      {
+        heading: `Planning high-retention creator content with ${tool.name}`,
+        paragraphs: [
+          `Short-form platforms reward clear opening hooks, tight pacing, and uncluttered visual framing. ${tool.name} helps creators ${profile.focus} before hitting record or scheduling posts.`,
+          "Combining strong hooks with realistic spoken word counts and mobile safe-zone checks prevents important captions or CTAs from being covered by platform UI overlays.",
+        ],
+      },
+    ],
+    "GEO & AEO": [
+      {
+        heading: `Structuring clear answers with ${tool.name}`,
+        paragraphs: [
+          `Modern AI search engines and conversational assistants favor well-structured facts, direct answers, and clear entity context over vague marketing fluff. ${tool.name} helps you ${profile.focus} using transparent, client-side scoring and structured outputs.`,
+          "Lead sections with direct, verifiable explanations and concise Q&A blocks so both human readers and automated citation systems can extract accurate takeaways.",
+        ],
+      },
+    ],
+  };
+
+  return (
+    categoryGuides[tool.category] ?? [
+      {
+        heading: `Using ${tool.name} effectively`,
+        paragraphs: [
+          `${tool.name} helps you ${profile.focus} with a clean, browser-first interface. Prepare ${profile.supportedInput.toLowerCase()}, configure the options that match your goal, and export ${profile.supportedOutput.toLowerCase()}.`,
+          "No account registration is required, and you can review or refine results directly before saving.",
+        ],
+      },
+    ]
+  );
+}
+
+function buildTips(tool: Tool, profile: ToolProfile): string[] {
+  const categoryTips: Record<string, string[]> = {
+    PDF: [
+      "Keep a backup of your original PDF before removing pages or applying compression.",
+      "Double-check page order and legibility in a viewer before sending merged documents.",
+      "For email attachments, compress large image-heavy PDFs after merging or splitting.",
+      `Verify that your source files match the supported input (${profile.supportedInput}).`,
+    ],
+    Document: [
+      "Use widely supported system fonts in Word or PowerPoint files for predictable PDF rendering.",
+      "Preview wide Excel sheets in landscape orientation so columns do not split awkwardly.",
+      "Check hyperlinks, headings, and page breaks right after conversion.",
+      "Avoid uploading sensitive confidential records unless you trust the processing workflow.",
+    ],
+    Image: [
+      "Use WebP for modern web pages to achieve smaller file sizes with crisp visual quality.",
+      "Resize images to the exact pixel dimensions your layout needs before compressing.",
+      "Strip EXIF and GPS metadata from photos before sharing them publicly online.",
+      "Keep a lossless PNG or original camera file if you plan to edit the image again later.",
+    ],
+    Video: [
+      "Keep the browser tab active while trimming, compressing, or extracting frames so playback stays smooth.",
+      "Test short 5-15 second clips first when dialing in compression presets.",
+      "Use high-contrast frames from clear moments in the video when exporting thumbnails.",
+      "Only process media files you own or have permission to edit.",
+    ],
+    Audio: [
+      "Break long scripts into short paragraphs with punctuation for natural speech pacing.",
+      "Test different system voices and speed multipliers to find the clearest tone.",
+      "Check pronunciation of acronyms or brand names and spell them phonetically if needed.",
+      "Review spoken timing against your video length before final recording.",
+    ],
+    Archive: [
+      "Organize files into clean folders before creating a ZIP archive so recipients unpack cleanly.",
+      "Inspect extracted file names and sizes before opening unknown archives.",
+      "Avoid re-compressing already compressed media like JPG or MP4 when speed matters.",
+      "Use descriptive archive filenames that include dates or version numbers.",
+    ],
+    Text: [
+      "Paste plain text when checking word counts so hidden markup does not skew totals.",
+      "Review character limits for headlines, titles, and social bios before publishing.",
+      "Normalize whitespace and line endings before importing text into spreadsheets or code.",
+      "Read formatted copy once out loud to catch awkward phrasing.",
+    ],
+    Utility: [
+      "Validate formatted JSON with a strict parser before committing configuration changes.",
+      "Test generated QR codes and barcodes on multiple phone cameras at print size.",
+      "Use SHA-256 or stronger hashes for integrity verification rather than legacy MD5.",
+      "Verify Base64 or color outputs against your target platform specification.",
+    ],
+    AI: [
+      "Provide a specific topic, audience, and primary takeaway instead of broad one-word prompts.",
+      "Generate several variations and combine the clearest phrasing from each.",
+      "Fact-check statistics, dates, and product claims before publishing AI-assisted copy.",
+      "Edit generated drafts to reflect your brand's natural voice and real user value.",
+    ],
+    SEO: [
+      "Write titles and descriptions for human clarity first rather than repeating keywords.",
+      "Keep page titles concise (around 50-60 characters) so they display cleanly without truncation.",
+      "Validate JSON-LD schema and robots.txt syntax before deploying to production.",
+      "Use consistent lowercase UTM naming conventions across all marketing channels.",
+    ],
+    Developer: [
+      "Keep commit summaries under 72 characters in imperative mood for clean git logs.",
+      "Test regular expressions against both matching and edge-case non-matching strings.",
+      "Strip real API keys or bearer tokens before sharing generated cURL commands.",
+      "Review escaped quotes and JSON payloads carefully before running commands in production.",
+    ],
+    "Social Media": [
+      "Keep spoken Shorts or Reels scripts around 130-150 words per minute for natural delivery.",
+      "Leave safe-zone margins free of critical text where platform buttons and captions sit.",
+      "Front-load the core value or curiosity gap in the first 2 seconds of your hook.",
+      "Batch-plan content pillars so educational, story, and demo clips stay balanced.",
+    ],
+    "GEO & AEO": [
+      "Answer the core question directly in the first 1-2 sentences of each section.",
+      "Include concrete specs, numbers, or definitions rather than vague marketing adjectives.",
+      "Use structured Q&A pairs alongside valid FAQ schema for unambiguous machine parsing.",
+      "Cite primary sources or verifiable benchmarks wherever claims are made.",
+    ],
+  };
+
+  return (
+    categoryTips[tool.category] ?? [
+      `Prepare ${profile.supportedInput.toLowerCase()} before running ${tool.name}.`,
+      "Review the generated output before sharing or deploying it.",
+      "Keep copies of original files when testing different settings.",
+      "Use descriptive filenames for exported results.",
+    ]
+  );
 }
 
 function buildMetadata(tool: Tool, profile: ToolProfile): MetadataConfig {
@@ -1608,6 +1846,7 @@ export function buildToolSeo(tool: Tool): ToolSeoBundle {
     supportedOutput: profile.supportedOutput,
     trustBadges: profile.trustBadges,
     sections: buildSections(tool, profile),
+    tips: buildTips(tool, profile),
   };
 
   return {

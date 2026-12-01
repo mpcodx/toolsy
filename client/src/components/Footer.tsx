@@ -1,3 +1,4 @@
+import AdUnit from "@/components/AdUnit";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "@/lib/cookie-consent";
 
 const footerInfoLinks = [
@@ -7,6 +8,15 @@ const footerInfoLinks = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ] as const;
 
+const footerGuideLinks = [
+  { label: "Developer & SEO Glossary", href: "/docs/glossary" },
+  { label: "WebAssembly Benchmarks", href: "/docs/wasm-performance" },
+  { label: "PDF Merger vs Adobe Acrobat", href: "/vs/adobe-acrobat-pdf-merger" },
+  { label: "Video Cutter vs Handbrake", href: "/vs/handbrake-video-trimmer" },
+  { label: "PDF Compressor vs Smallpdf", href: "/vs/smallpdf-pdf-compressor" },
+  { label: "Thumbnail Maker vs Canva", href: "/vs/canva-thumbnail-maker" },
+] as const;
+
 const deferredFooterStyle = {
   contentVisibility: "auto",
   containIntrinsicSize: "1px 360px",
@@ -14,6 +24,9 @@ const deferredFooterStyle = {
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const footerAdSlot = import.meta.env.VITE_ADSENSE_SLOT_FOOTER as
+    | string
+    | undefined;
 
   return (
     <footer
@@ -21,22 +34,73 @@ export default function Footer() {
       style={deferredFooterStyle}
     >
       <div className="container py-12">
+        <AdUnit slot={footerAdSlot} format="horizontal" className="mt-0 mb-10" />
+
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
           <div>
             <h3 className="font-display font-bold text-foreground mb-2">
               Toolsy
             </h3>
-            <p className="text-sm text-muted-foreground">
-              Free online AI, SEO, creator, developer, PDF, video, image,
-              archive, and text tools with no signup required.
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Free online utilities for PDFs, video, images, developers, and
+              creators—built for speed, clarity, and browser-first privacy.
             </p>
           </div>
 
-          {/* SEO and AI */}
+          {/* Popular Utilities */}
           <div>
             <h4 className="font-semibold text-foreground mb-4">
-              SEO & AI Tools
+              Popular Utilities
+            </h4>
+            <ul className="space-y-2">
+              <li>
+                <a
+                  href="/tool/pdf-merger"
+                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                >
+                  PDF Merger
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tool/video-clipper"
+                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                >
+                  Video Clip Cutter
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tool/image-sanitizer"
+                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                >
+                  Image Sanitizer & EXIF Cleaner
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tool/code-to-image"
+                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                >
+                  Code to Image
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tool/json-formatter"
+                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                >
+                  JSON Formatter
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Creator & SEO Tools */}
+          <div>
+            <h4 className="font-semibold text-foreground mb-4">
+              Creator & SEO Tools
             </h4>
             <ul className="space-y-2">
               <li>
@@ -65,59 +129,10 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/tool/faq-generator"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  FAQ Generator
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Developer and Social */}
-          <div>
-            <h4 className="font-semibold text-foreground mb-4">
-              Creator & Dev Tools
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <a
                   href="/tool/regex-explainer"
                   className="text-sm text-muted-foreground hover:text-accent transition-colors"
                 >
                   Regex Explainer
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tool/commit-message-generator"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Commit Message Generator
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tool/instagram-caption-generator"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Instagram Caption Generator
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tool/youtube-description-generator"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  YouTube Description Generator
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tool/clip-idea-generator"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Clip Idea Generator
                 </a>
               </li>
               <li>
@@ -131,58 +146,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Search tips */}
+          {/* Guides & Comparisons */}
           <div>
-            <h4 className="font-semibold text-foreground mb-4">Search Tips</h4>
+            <h4 className="font-semibold text-foreground mb-4">
+              Guides & Comparisons
+            </h4>
             <ul className="space-y-2">
-              <li>
-                <a
-                  href="/?search=meta title generator"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Meta title generator
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/?search=keyword clustering tool"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Keyword clustering tool
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tool/video-clipper"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Clip cutter
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tool/video-clipper"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Video cutter online
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tool/pdf-merger"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Merge PDF free
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/?search=youtube shorts script generator"
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                >
-                  YouTube Shorts script generator
-                </a>
-              </li>
+              {footerGuideLinks.map(link => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -191,12 +170,12 @@ export default function Footer() {
         <div className="border-t border-border pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-muted-foreground">
-              © {currentYear} Toolsy. All rights reserved.
+              © {currentYear} Toolsy by Rayon Web Solutions. All rights reserved.
             </p>
             <div className="flex flex-col items-center gap-3 text-center md:items-end md:text-right">
               <p className="text-sm text-muted-foreground">
-                Built for quick conversions, shareable tool pages, and
-                search-friendly landing pages.
+                Browser-first web utilities designed for speed, accessibility,
+                and privacy.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:justify-end">
                 {footerInfoLinks.map(link => (
@@ -221,11 +200,6 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* AdSense Placeholder */}
-      <div className="bg-secondary/30 py-4 text-center text-xs text-muted-foreground">
-        Advertisement space - AdSense ready
       </div>
     </footer>
   );

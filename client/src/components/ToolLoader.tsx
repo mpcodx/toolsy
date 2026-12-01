@@ -23,6 +23,10 @@ const toolComponents: Record<string, any> = {
     () => import("./tools/VideoTools"),
     "VideoClipper"
   ),
+  "video-compressor": lazyNamed(
+    () => import("./tools/VideoTools"),
+    "VideoCompressor"
+  ),
   "direct-mp4-downloader": lazy(() => import("./tools/DirectMp4Downloader")),
   "pdf-compressor": lazyNamed(
     () => import("./tools/PdfTools"),
@@ -30,6 +34,10 @@ const toolComponents: Record<string, any> = {
   ),
   "pdf-merger": lazyNamed(() => import("./tools/PdfTools"), "PdfMerger"),
   "pdf-splitter": lazyNamed(() => import("./tools/PdfTools"), "PdfSplitter"),
+  "pdf-page-remover": lazyNamed(
+    () => import("./tools/PdfTools"),
+    "PdfPageRemover"
+  ),
   "pdf-watermark": lazyNamed(() => import("./tools/PdfTools"), "PdfWatermark"),
   "word-to-pdf": lazyNamed(() => import("./tools/PdfTools"), "WordToPdf"),
   "excel-to-pdf": lazyNamed(() => import("./tools/PdfTools"), "ExcelToPdf"),

@@ -690,6 +690,80 @@ export function PptToPdf() {
   );
 }
 
+export function PdfPageRemover() {
+  const [file, setFile] = useState<File | null>(null);
+  const [excludePages, setExcludePages] = useState("1");
+  const [loading, setLoading] = useState(false);
+
+  const handleRemovePages = async () => {
+    if (!file || !excludePages.trim()) return;
+
+    setLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("excludePages", excludePages.trim());
+      formData.append("mode", "pdf");
+
+      await downloadToolBlob(
+        "/api/convert/pdf-split",
+        formData,
+        `${getBaseName(file.name)}-cleaned.pdf`
+      );
+      alert("Selected pages removed successfully. Download started.");
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Failed to remove pages.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <PdfUploadCard
+        file={file}
+        onFile={setFile}
+        onClear={() => setFile(null)}
+        title="Click to upload or drag and drop"
+        hint="Select a PDF file to remove unwanted pages."
+      />
+
+      <div>
+        <label className="block text-sm font-medium text-foreground mb-3">
+          Pages to remove
+        </label>
+        <input
+          value={excludePages}
+          onChange={event => setExcludePages(event.target.value)}
+          placeholder="1, 3-5"
+          className="w-full p-3 rounded-lg border border-border bg-card text-foreground placeholder-muted-foreground focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+        />
+        <p className="text-xs text-muted-foreground mt-2">
+          Enter single pages or ranges to delete (for example: 1, 3-5, 8). Remaining pages stay in their original order.
+        </p>
+      </div>
+
+      <Button
+        onClick={handleRemovePages}
+        disabled={!file || !excludePages.trim() || loading}
+        className="w-full bg-accent hover:bg-accent/90 text-accent-foreground py-3 text-base font-medium"
+      >
+        {loading ? (
+          <>
+            <div className="w-4 h-4 border-2 border-accent-foreground border-t-transparent rounded-full animate-spin mr-2" />
+            Removing pages...
+          </>
+        ) : (
+          <>
+            <Download className="w-4 h-4 mr-2" />
+            Remove Selected Pages
+          </>
+        )}
+      </Button>
+    </div>
+  );
+}
+
 export function PdfToWord() {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);

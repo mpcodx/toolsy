@@ -21,7 +21,7 @@ export default function CookieConsentBanner() {
       return "Only essential cookies are active right now. You can enable anonymous visit cookies later.";
     }
 
-    return "We use essential cookies for the app shell and optional anonymous visit cookies only after permission.";
+    return "We use essential cookies for core site preferences, and optional analytics and Google advertising cookies only with your consent.";
   }, [consent]);
 
   useEffect(() => {
@@ -97,8 +97,10 @@ export default function CookieConsentBanner() {
               Anonymous, first-party cookies only
             </div>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              We store a consent choice and, after approval, anonymous visit cookies such as visit
-              count and timestamps to understand usage better.
+              We store your consent preference and, with approval, anonymous usage and advertising cookies as described in our{" "}
+              <a href="/privacy-policy" className="text-accent underline underline-offset-2 hover:text-accent/80">
+                Privacy Policy
+              </a>.
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button

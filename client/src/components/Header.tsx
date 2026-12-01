@@ -7,6 +7,13 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { searchTools } from "@/lib/tools";
 import { getToolIcon } from "@/lib/tool-icons";
 
+const navLinks = [
+  { label: "All Tools", href: "/#tools-grid" },
+  { label: "Benchmarks", href: "/docs/wasm-performance" },
+  { label: "Glossary", href: "/docs/glossary" },
+  { label: "About", href: "/about-us" },
+] as const;
+
 export default function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const [, setLocation] = useLocation();
@@ -21,35 +28,57 @@ export default function Header() {
     }
   };
 
+  const navigate = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    if (href === "/#tools-grid") {
+      setLocation("/");
+      window.setTimeout(() => {
+        document.getElementById("tools-grid")?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+      return;
+    }
+
+    setLocation(href);
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between gap-4">
         {/* Logo */}
-        <button
-          type="button"
+        <a
+          href="/"
           className="flex items-center gap-3 text-left"
-          onClick={() => setLocation("/")}
+          onClick={(e) => navigate(e, "/")}
           aria-label="Go to home page"
         >
           <img
             src="/logo.svg"
-            alt=""
-            aria-hidden="true"
+            alt="Toolsy logo"
             className="h-10 w-10 shrink-0"
             decoding="async"
           />
           <div className="hidden sm:flex flex-col">
-            <h1 className="text-lg font-display font-bold text-foreground">Toolsy</h1>
-            <p className="text-xs text-muted-foreground">AI, creator, PDF & video tools</p>
+            <span className="text-lg font-display font-bold text-foreground">Toolsy</span>
+            <p className="text-xs text-muted-foreground">Online utility & creator suite</p>
           </div>
-        </button>
+        </a>
 
         {/* Search Bar */}
-        <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-md relative">
+        <form onSubmit={handleSearch} className="hidden lg:flex flex-1 max-w-sm relative">
           <div className="relative w-full z-30">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder="Search meta titles, reel hooks, PDF tools..."
+              placeholder="Search tools (e.g. PDF merger, JSON formatter)..."
               className="pl-10 pr-4 py-2 bg-secondary/50 border-secondary focus:border-accent focus:ring-1 focus:ring-accent"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -89,8 +118,18 @@ export default function Header() {
           </div>
         </form>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2">
+        {/* Primary Navigation & Theme Toggle */}
+        <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-2">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => navigate(e, link.href)}
+              className="hidden md:inline-flex items-center rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/10 hover:text-foreground"
+            >
+              {link.label}
+            </a>
+          ))}
           {toggleTheme && (
             <Button
               type="button"
@@ -106,23 +145,14 @@ export default function Header() {
               </div>
             </Button>
           )}
-          <Button
-            type="button"
-            variant="ghost"
-            className="hidden sm:inline-flex text-sm font-medium text-muted-foreground hover:text-foreground"
-            onClick={() => setLocation("/tool/video-to-audio")}
+          <a
+            href="/contact-us"
+            onClick={(e) => navigate(e, "/contact-us")}
+            className="hidden sm:inline-flex items-center rounded-md border border-border px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-accent/10"
           >
-            Video tools
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="hidden sm:inline-flex text-sm font-medium"
-            onClick={() => setLocation("/?search=pdf")}
-          >
-            PDF tools
-          </Button>
-        </div>
+            Contact
+          </a>
+        </nav>
       </div>
     </header>
   );

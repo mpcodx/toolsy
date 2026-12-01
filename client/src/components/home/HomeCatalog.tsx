@@ -1,3 +1,4 @@
+import AdUnit from "@/components/AdUnit";
 import Footer from "@/components/Footer";
 import ToolCard from "@/components/ToolCard";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,7 @@ import {
   searchTools,
   type Tool,
 } from "@/lib/tools";
-import { ArrowRight, Search, ShieldCheck } from "lucide-react";
+import { BookOpen, Search, ShieldCheck, Zap } from "lucide-react";
 import { useMemo } from "react";
 
 const creatorClipToolIds = [
@@ -50,33 +51,51 @@ const spotlightToolIds = [
   "pdf-to-image",
 ] as const;
 
-const highIntentKeywordLinks = [
-  { label: "Clip Cutter", href: "/tool/video-clipper" },
-  { label: "clipcutter", href: "/tool/video-clipper" },
-  { label: "Clips Cutter", href: "/tool/video-clipper" },
-  { label: "Video Cutter Online", href: "/tool/video-clipper" },
-  { label: "Merge PDF", href: "/tool/pdf-merger" },
-  { label: "Merge PDF Free", href: "/tool/pdf-merger" },
+const editorialGuideLinks = [
+  {
+    label: "WebAssembly Performance & Privacy Benchmarks",
+    href: "/docs/wasm-performance",
+  },
+  {
+    label: "Developer & SEO Glossary",
+    href: "/docs/glossary",
+  },
+  {
+    label: "PDF Merger vs Adobe Acrobat",
+    href: "/vs/adobe-acrobat-pdf-merger",
+  },
+  {
+    label: "Video Cutter vs Handbrake",
+    href: "/vs/handbrake-video-trimmer",
+  },
+  {
+    label: "PDF Compressor vs Smallpdf",
+    href: "/vs/smallpdf-pdf-compressor",
+  },
+  {
+    label: "Thumbnail Maker vs Canva",
+    href: "/vs/canva-thumbnail-maker",
+  },
 ] as const;
 
 const trustPoints = [
   {
-    title: "Free-first stack",
+    title: "Client-side privacy",
     description:
-      "The new catalog works without forced signup and can fall back to local generation when no AI key is configured.",
+      "Image, video, developer, and formatting tools run directly inside your browser whenever possible, keeping your files on your own device.",
     icon: ShieldCheck,
   },
   {
-    title: "Search-friendly",
+    title: "Zero account friction",
     description:
-      "Keyword-rich titles, internal links, and sitemap coverage help each tool target a specific search intent.",
-    icon: Search,
+      "Open any utility and start working immediately—no forced registration, watermarks, or artificial daily limits.",
+    icon: Zap,
   },
   {
-    title: "Simple to build",
+    title: "Practical guides & benchmarks",
     description:
-      "Shared UI and one backend route make it easy to keep shipping more rankable tool pages without duplicating code.",
-    icon: ArrowRight,
+      "Every tool includes step-by-step instructions, supported format details, and technical documentation so you know what to expect.",
+    icon: BookOpen,
   },
 ] as const;
 
@@ -156,9 +175,8 @@ export default function HomeCatalog({
                 The tools people reach for first
               </h2>
               <p className="mt-2 max-w-2xl text-muted-foreground">
-                Quick links to the most visited workflows. Each card opens a
-                dedicated page with its own metadata, tool-specific copy, and a
-                cleaner conversion experience.
+                Quick links to our most frequently used workflows across PDFs,
+                video editing, developer utilities, and content creation.
               </p>
             </div>
 
@@ -186,28 +204,33 @@ export default function HomeCatalog({
         <div className="container">
           <div className="mb-8 rounded-3xl border border-border bg-background/85 p-6 shadow-sm">
             <p className="text-sm font-medium uppercase tracking-[0.25em] text-accent">
-              High-intent searches
+              Documentation & Comparisons
             </p>
             <h2 className="mt-2 text-2xl font-display font-bold text-foreground md:text-3xl">
-              Direct pages for clip cutter and merge PDF searches
+              Benchmarks, technical glossary, and workflow comparisons
             </h2>
             <p className="mt-3 max-w-3xl text-muted-foreground">
-              These are some of the exact phrases people use when they want a
-              fast tool right now. Each link points to the matching Toolsy page
-              instead of a generic category view.
+              Learn how browser-based WebAssembly processing protects file privacy
+              and compare Toolsy utilities against traditional desktop and cloud tools.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {highIntentKeywordLinks.map(link => (
+              {editorialGuideLinks.map(link => (
                 <a
                   key={`${link.label}-${link.href}`}
                   href={link.href}
-                  className="inline-flex items-center rounded-full border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:border-accent/40 hover:text-accent"
+                  className="inline-flex items-center rounded-full border border-border bg-card px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:border-accent/40 hover:text-accent"
                 >
                   {link.label}
                 </a>
               ))}
             </div>
           </div>
+
+          <AdUnit
+            slot={import.meta.env.VITE_ADSENSE_SLOT_HOME as string | undefined}
+            format="horizontal"
+            className="mb-12"
+          />
 
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
@@ -412,7 +435,7 @@ export default function HomeCatalog({
               Why Toolsy
             </p>
             <h2 className="mt-2 text-3xl font-display font-bold text-foreground md:text-4xl">
-              Clear UX, stronger discovery, and page-level SEO
+              Built for speed, privacy, and everyday utility
             </h2>
           </div>
 

@@ -567,7 +567,25 @@ export async function handlePdfSplitRequest(
     await writeFile(inputPath, Buffer.from(await file.arrayBuffer()));
 
     const totalPages = await readPdfPageCount(inputPath);
-    const selectedPages = parsePageSelection(formData.get("pages"), totalPages);
+    const excludePagesRaw = formData.get("excludePages");
+    let selectedPages: number[];
+
+    if (excludePagesRaw && String(excludePagesRaw).trim()) {
+      const excluded = new Set(parsePageSelection(excludePagesRaw, totalPages));
+      selectedPages = Array.from(
+        { length: totalPages },
+        (_, index) => index + 1
+      ).filter((page) => !excluded.has(page));
+
+      if (selectedPages.length === 0) {
+        throw new ToolRouteError(
+          400,
+          "Cannot remove every page from the PDF document."
+        );
+      }
+    } else {
+      selectedPages = parsePageSelection(formData.get("pages"), totalPages);
+    }
     const pagePattern = path.join(pagesDir, "page-%03d.pdf");
 
     await runCommand("pdfseparate", [inputPath, pagePattern]);

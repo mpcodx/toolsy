@@ -14,22 +14,14 @@ import { useLocation } from "wouter";
 const HomeCatalog = lazy(() => import("@/components/home/HomeCatalog"));
 
 const quickSearches = [
-  "clip cutter",
-  "video cutter online",
-  "merge pdf free",
-  "merge pdf",
-  "meta title generator",
-  "meta description generator",
-  "keyword clustering tool",
-  "reel hook generator",
-  "youtube shorts script generator",
-  "clip idea generator",
-  "instagram caption generator",
-  "video trimmer no watermark",
-  "slug generator",
-  "robots txt generator",
-  "word counter",
-  "utm link builder",
+  "PDF merger",
+  "Video clipper",
+  "JSON formatter",
+  "Image compressor",
+  "AI meta generator",
+  "Schema markup",
+  "QR code",
+  "Word counter",
 ];
 
 const TOOL_COUNT_LABEL = `${TOOLS.length}`;
@@ -251,53 +243,19 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="text-sm uppercase tracking-[0.25em] text-white/70">
-                        Free and focused
+                        Browser-first privacy
                       </p>
                       <p className="text-lg font-semibold">
-                        No signup, clear search intent, and room to scale the
-                        catalog.
+                        No account walls, clear controls, and fast client-side processing.
                       </p>
                     </div>
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-white/75">
-                    The catalog now spans AI generators, SEO helpers, creator
-                    growth tools, developer utilities, and classic file
-                    workflows. That mix gives you more high-intent entry points
-                    without making the UX noisy.
+                    Media, image, developer, and creator utilities run directly in your browser wherever possible, so your files stay on your device while you convert, trim, format, or draft.
                   </p>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="border-b border-border bg-card/30 py-6">
-          <div className="container flex flex-wrap items-center justify-center gap-2">
-            {[
-              "meta title generator",
-              "meta description generator",
-              "clip cutter",
-              "video cutter online",
-              "merge pdf free",
-              "merge pdf",
-              "clip idea generator",
-              "reel hook generator",
-              "youtube shorts script generator",
-              "keyword clustering tool",
-              "instagram caption generator",
-              "video trimmer no watermark",
-              "slug generator",
-              "robots txt generator",
-              "word counter",
-            ].map(keyword => (
-              <Badge
-                key={keyword}
-                variant="secondary"
-                className="rounded-full border border-border bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground"
-              >
-                {keyword}
-              </Badge>
-            ))}
           </div>
         </section>
 

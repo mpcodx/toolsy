@@ -1,3 +1,4 @@
+import AdUnit from "@/components/AdUnit";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ToolCard from "@/components/ToolCard";
@@ -92,8 +93,8 @@ export default function ToolPage({ params }: ToolPageProps) {
   const IconComponent = getToolIcon(tool.icon);
   const relatedTools = getToolsByCategory(tool.category).filter((t) => t.id !== tool.id);
   const categorySearchHref = `/?search=${encodeURIComponent(tool.category.toLowerCase())}`;
-  const searchPhrasesToShow = seo?.content.searchPhrases.slice(0, 12) ?? [];
   const trustBadges = seo?.content.trustBadges ?? ["Free", "Secure", "No Signup"];
+  const toolAdSlot = import.meta.env.VITE_ADSENSE_SLOT_TOOL as string | undefined;
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -179,7 +180,7 @@ export default function ToolPage({ params }: ToolPageProps) {
               {seo && (
                 <div className="rounded-3xl border border-border bg-background/80 p-5 md:p-6 shadow-sm">
                   <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">
-                    Expert SEO summary
+                    Tool overview
                   </p>
                   <p className="mt-3 text-sm md:text-base leading-7 text-muted-foreground">
                     {seo.content.intro}
@@ -202,16 +203,6 @@ export default function ToolPage({ params }: ToolPageProps) {
                       </p>
                     </div>
                   </div>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {searchPhrasesToShow.slice(0, 4).map((phrase) => (
-                      <span
-                        key={phrase}
-                        className="inline-flex items-center rounded-full border border-border bg-card/80 px-3 py-1 text-xs text-muted-foreground"
-                      >
-                        {phrase}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               )}
             </div>
@@ -225,6 +216,8 @@ export default function ToolPage({ params }: ToolPageProps) {
               <div className="rounded-2xl border border-border bg-card p-6 md:p-10 shadow-sm">
                 <ToolLoader toolId={tool.id} />
               </div>
+
+              <AdUnit slot={toolAdSlot} format="horizontal" className="mt-10" />
 
               {seo && (
                 <div className="mt-16 grid gap-6 lg:grid-cols-2">
@@ -316,10 +309,10 @@ export default function ToolPage({ params }: ToolPageProps) {
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">
-                        SEO content
+                        Practical guide
                       </p>
                       <h3 className="mt-2 text-2xl font-display font-bold text-foreground">
-                        Why people use {tool.name}
+                        How {tool.name} helps your workflow
                       </h3>
                     </div>
                     <BookOpen className="h-6 w-6 text-accent" />
@@ -347,32 +340,29 @@ export default function ToolPage({ params }: ToolPageProps) {
                 </div>
               )}
 
-              {seo && (
+              {seo && seo.content.tips.length > 0 && (
                 <div className="mt-16 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-sm">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">
-                        Search intent
+                        Best practices
                       </p>
                       <h3 className="mt-2 text-2xl font-display font-bold text-foreground">
-                        Popular search phrases
+                        Tips for better results with {tool.name}
                       </h3>
                     </div>
-                    <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
-                      These phrases help the page match real searches while also giving visitors a quick
-                      summary of the tool topic.
-                    </p>
                   </div>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {searchPhrasesToShow.map((phrase) => (
-                      <span
-                        key={phrase}
-                        className="inline-flex items-center rounded-full border border-border bg-background/80 px-3 py-2 text-sm text-muted-foreground"
+                  <ul className="mt-6 grid gap-4 md:grid-cols-2">
+                    {seo.content.tips.map((tip) => (
+                      <li
+                        key={tip}
+                        className="flex gap-3 rounded-2xl border border-border/70 bg-background/70 p-4 text-sm leading-6 text-muted-foreground"
                       >
-                        {phrase}
-                      </span>
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                        <span>{tip}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               )}
 
